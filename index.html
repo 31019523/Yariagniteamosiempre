@@ -1,0 +1,3466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi amor Yariagni 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #feca57;
+            --bg-color: #1e3c72;
+            --text-color: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        body.dark-mode {
+            --bg-color: #0a0a0a;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-color), #2a5298, var(--primary-color), var(--secondary-color));
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: var(--text-color);
+            overflow-x: hidden;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Login Styles */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .login-box h2 {
+            margin-bottom: 30px;
+            font-size: 2rem;
+            color: var(--text-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .form-group input:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--primary-color);
+        }
+
+        .change-password {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .change-password:hover {
+            color: var(--primary-color);
+        }
+
+        .error-message {
+            color: var(--primary-color);
+            margin-top: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .success-message {
+            color: #4CAF50;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            display: none;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Navegación */
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 15px 30px;
+            background: var(--card-bg);
+            border: none;
+            border-radius: 50px;
+            color: var(--text-color);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 5px 15px var(--primary-color);
+        }
+
+        /* Secciones */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Inicio Section */
+        .header {
+            padding: 40px 0;
+            position: relative;
+        }
+
+        .heart {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 60px;
+            animation: heartbeat 1.5s infinite;
+            z-index: 10;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: translateX(-50%) scale(1); }
+            20% { transform: translateX(-50%) scale(1.1); }
+            40% { transform: translateX(-50%) scale(1); }
+            60% { transform: translateX(-50%) scale(1.2); }
+            80% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1); }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-top: 80px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px var(--primary-color); }
+            to { text-shadow: 0 0 20px #fff, 0 0 30px var(--primary-color), 0 0 40px var(--primary-color); }
+        }
+
+        .message {
+            font-size: 1.5rem;
+            margin: 40px auto;
+            max-width: 800px;
+            line-height: 1.8;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            animation: fadeInUp 2s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .photo-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 50px 0;
+        }
+
+        .photo {
+            width: 250px;
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.5s, box-shadow 0.5s;
+            position: relative;
+        }
+
+        .photo:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 15px 40px var(--primary-color);
+        }
+
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo::after {
+            content: '💖';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 30px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .photo:hover::after {
+            opacity: 1;
+        }
+
+        .special-button {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .special-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px var(--primary-color);
+        }
+
+        .special-button:active {
+            transform: translateY(1px);
+        }
+
+        .surprise {
+            display: none;
+            margin: 40px auto;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            max-width: 600px;
+            animation: bounceIn 1s;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .proposal-section {
+            margin: 50px 0;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .proposal-question {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--text-color);
+        }
+
+        .proposal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .proposal-btn {
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .yes-btn {
+            background: linear-gradient(45deg, #4CAF50, #8BC34A);
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(76, 175, 80, 0.5);
+        }
+
+        .no-btn {
+            background: linear-gradient(45deg, #f44336, #e91e63);
+            color: white;
+            position: relative;
+        }
+
+        .no-btn:hover {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .proposal-result {
+            display: none;
+            margin-top: 40px;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .rose {
+            font-size: 100px;
+            animation: rotate 5s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .big-heart {
+            font-size: 150px;
+            animation: bigHeartbeat 1.5s infinite;
+            display: inline-block;
+            margin-left: 30px;
+        }
+
+        @keyframes bigHeartbeat {
+            0% { transform: scale(1); }
+            20% { transform: scale(1.2); }
+            40% { transform: scale(1); }
+            60% { transform: scale(1.3); }
+            80% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Control Section */
+        .control-container {
+            padding: 30px;
+        }
+
+        .heart-animation {
+            text-align: center;
+            margin: 50px 0;
+            position: relative;
+        }
+
+        .animated-heart {
+            font-size: 8rem;
+            color: var(--primary-color);
+            animation: heartbeat 1.5s infinite;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            position: relative;
+        }
+
+        .heart-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+            white-space: nowrap;
+        }
+
+        .zoom-btn {
+            margin-top: 30px;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .zoom-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px var(--primary-color);
+        }
+
+        .photo-display {
+            margin: 50px auto;
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .main-photo {
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: none;
+            animation: photoAppear 1s ease;
+        }
+
+        @keyframes photoAppear {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .photo-upload {
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .upload-btn {
+            padding: 12px 30px;
+            background: var(--card-bg);
+            border: 2px dashed var(--border-color);
+            border-radius: 10px;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .upload-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .photo-gallery-control {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .gallery-photo {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-photo:hover {
+            transform: scale(1.05);
+        }
+
+        .poem-section {
+            margin: 50px 0;
+            text-align: center;
+        }
+
+        .poem-btn {
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #9c27b0, #e91e63);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 30px;
+        }
+
+        .poem-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(233, 30, 99, 0.4);
+        }
+
+        .poem-display {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            font-style: italic;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto;
+            display: none;
+            animation: fadeInUp 1s ease;
+        }
+
+        /* Nube de privacidad grande */
+        .privacy-cloud-container {
+            margin: 50px 0;
+            text-align: center;
+        }
+
+        .big-cloud {
+            display: inline-block;
+            background: var(--card-bg);
+            border-radius: 50px;
+            padding: 40px 60px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--border-color);
+            font-size: 4rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .big-cloud:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.3);
+        }
+
+        .big-cloud::before {
+            content: "☁️";
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 5rem;
+        }
+
+        .cloud-text {
+            margin-top: 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* Nube de privacidad */
+        .privacy-cloud {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 30px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            position: relative;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            display: none;
+        }
+
+        .privacy-cloud.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .privacy-cloud::before {
+            content: "☁️";
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 2rem;
+        }
+
+        .privacy-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .privacy-photos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .privacy-photo {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .privacy-photo:hover {
+            transform: scale(1.05);
+        }
+
+        .privacy-photo::after {
+            content: "🔒";
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            font-size: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Juego Section */
+        .game-container {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .game-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .games-menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            width: 200px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--border-color);
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .game-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .game-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .game-area {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .game-area.active {
+            display: block;
+        }
+
+        /* Juego de Memoria */
+        .memory-game {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: var(--card-bg);
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .memory-card:hover {
+            transform: scale(1.05);
+        }
+
+        .memory-card.flipped {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .memory-card.matched {
+            background: rgba(76, 175, 80, 0.5);
+            animation: matchPulse 0.5s ease;
+        }
+
+        @keyframes matchPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Juego de Preguntas */
+        .quiz-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .question {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+
+        .answers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .answer-btn {
+            padding: 15px;
+            background: var(--card-bg);
+            border: none;
+            border-radius: 10px;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .answer-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .answer-btn.correct {
+            background: rgba(76, 175, 80, 0.5);
+        }
+
+        .answer-btn.incorrect {
+            background: rgba(244, 67, 54, 0.5);
+        }
+
+        .quiz-result {
+            margin-top: 30px;
+            font-size: 1.3rem;
+            display: none;
+        }
+
+        /* Juego de Frases con Arco */
+        .phrase-game {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .arc-container {
+            position: relative;
+            height: 200px;
+            margin: 30px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .arc {
+            position: relative;
+            width: 400px;
+            height: 200px;
+            border: 8px solid var(--border-color);
+            border-bottom: none;
+            border-radius: 200px 200px 0 0;
+            overflow: hidden;
+        }
+
+        .arc-fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(to top, var(--primary-color), var(--secondary-color));
+            border-radius: 200px 200px 0 0;
+            transition: width 0.5s ease;
+        }
+
+        .arc-text {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-color);
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .phrase-display {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            letter-spacing: 0.2rem;
+        }
+
+        .letter-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .letter-input {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            font-size: 1.5rem;
+            background: var(--card-bg);
+            border: none;
+            border-radius: 10px;
+            color: var(--text-color);
+            text-transform: uppercase;
+        }
+
+        .phrase-hint {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .phrase-result {
+            margin-top: 20px;
+            font-size: 1.3rem;
+            display: none;
+        }
+
+        /* Juego de Atrapar Corazones */
+        .catch-game {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            height: 500px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .catch-player {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: left 0.1s ease;
+        }
+
+        .falling-heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: fall linear;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            from { top: -50px; }
+            to { top: 100%; }
+        }
+
+        .catch-score {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 20px;
+            border-radius: 30px;
+        }
+
+        .catch-timer {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 1.5rem;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 20px;
+            border-radius: 30px;
+        }
+
+        .catch-timer.warning {
+            background: rgba(255, 152, 0, 0.8);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .catch-result {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 80%;
+            display: none;
+        }
+
+        .game-controls {
+            margin-top: 30px;
+        }
+
+        .game-btn {
+            padding: 12px 30px;
+            background: linear-gradient(45deg, #2196F3, #03A9F4);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 0 10px;
+        }
+
+        .game-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.4);
+        }
+
+        .score {
+            font-size: 1.5rem;
+            margin: 20px 0;
+        }
+
+        /* Ruleta del Amor */
+        .roulette-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .roulette-wheel {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #ff6b6b 0deg 30deg,
+                #feca57 30deg 60deg,
+                #48dbfb 60deg 90deg,
+                #ff9ff3 90deg 120deg,
+                #54a0ff 120deg 150deg,
+                #5f27cd 150deg 180deg,
+                #00d2d3 180deg 210deg,
+                #ff6348 210deg 240deg,
+                #ff4757 240deg 270deg,
+                #2ed573 270deg 300deg,
+                #ffa502 300deg 330deg,
+                #ff6b6b 330deg 360deg
+            );
+            margin: 30px auto;
+            position: relative;
+            transition: transform 3s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .roulette-pointer {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 40px solid white;
+            z-index: 10;
+        }
+
+        .roulette-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            z-index: 5;
+        }
+
+        .roulette-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .roulette-option {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            font-size: 1.1rem;
+        }
+
+        .spin-btn {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.3rem;
+            padding: 15px 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 20px 0;
+        }
+
+        .spin-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px var(--primary-color);
+        }
+
+        .roulette-result {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            font-size: 1.3rem;
+            display: none;
+        }
+
+        /* Configuración de Ruleta */
+        .config-section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 700px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+        }
+
+        .config-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .config-input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-color);
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .config-btn {
+            background: linear-gradient(45deg, #4CAF50, #8BC34A);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+
+        .config-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        /* Cuaderno de Recuerdos */
+        .memories-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .memories-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .memories-title {
+            font-size: 2rem;
+        }
+
+        .add-memory-btn {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            padding: 12px 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-memory-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--primary-color);
+        }
+
+        .memory-form {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .memory-form.active {
+            display: block;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-row input, .form-row textarea {
+            flex: 1;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+
+        .form-row textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .memory-timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .memory-timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--primary-color);
+        }
+
+        .memory-item {
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+
+        .memory-item:hover {
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .memory-item::before {
+            content: '';
+            position: absolute;
+            left: -35px;
+            top: 20px;
+            width: 12px;
+            height: 12px;
+            background: var(--primary-color);
+            border-radius: 50%;
+        }
+
+        .memory-date {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 10px;
+        }
+
+        .memory-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .memory-content {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .memory-photos {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .memory-photo {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .memory-photo:hover {
+            transform: scale(1.05);
+        }
+
+        .memory-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .memory-action-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            color: var(--text-color);
+            padding: 5px 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .memory-action-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Cargador de amor */
+        .love-loader {
+            display: none;
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 50px auto;
+        }
+
+        .love-loader.active {
+            display: block;
+        }
+
+        .love-circle {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 10px solid rgba(255, 255, 255, 0.2);
+            border-top-color: var(--primary-color);
+            animation: spin 1s linear infinite;
+        }
+
+        .love-heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loader-text {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 5s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .footer {
+            margin-top: 50px;
+            padding: 20px;
+            font-size: 1.1rem;
+            background: var(--card-bg);
+            border-radius: 15px;
+        }
+
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid var(--primary-color);
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: .15em;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--primary-color); }
+        }
+
+        /* Poema Display */
+        .poem-result {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 700px;
+            font-style: italic;
+            line-height: 1.8;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            display: none;
+            animation: fadeInUp 1s ease;
+        }
+
+        /* Ajustes de Tema */
+        .theme-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .theme-btn {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+            transition: all 0.3s;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .message { font-size: 1.2rem; padding: 20px; }
+            .photo { width: 200px; height: 200px; }
+            .proposal-question { font-size: 1.5rem; }
+            .proposal-buttons { flex-direction: column; align-items: center; }
+            .animated-heart { font-size: 6rem; }
+            .heart-text { font-size: 1rem; }
+            .memory-game { grid-template-columns: repeat(3, 1fr); }
+            .game-card { width: 150px; }
+            .catch-game { height: 400px; }
+            .arc { width: 300px; height: 150px; }
+            .big-cloud { font-size: 3rem; padding: 30px 40px; }
+            .roulette-wheel { width: 250px; height: 250px; }
+            .theme-controls { top: 10px; right: 10px; padding: 10px; }
+            
+            /* Mejoras para fotos en móvil */
+            .gallery-photo, .privacy-photo {
+                width: calc(33.333% - 10px);
+                height: 100px;
+            }
+            
+            .photo-gallery-control {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            }
+            
+            .privacy-photos {
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            }
+            
+            .privacy-photo {
+                height: 80px;
+            }
+            
+            .main-photo {
+                max-width: 100%;
+                height: auto;
+                max-height: 60vh;
+            }
+            
+            /* Mejorar interacción táctil */
+            .gallery-photo, .privacy-photo {
+                cursor: pointer;
+                -webkit-tap-highlight-color: rgba(255, 255, 255, 0.3);
+                border-radius: 8px;
+                transition: transform 0.2s;
+            }
+            
+            .gallery-photo:active, .privacy-photo:active {
+                transform: scale(0.95);
+            }
+            
+            /* Mejorar el botón de subir fotos */
+            .upload-btn {
+                padding: 15px;
+                font-size: 1rem;
+                border: 2px dashed var(--border-color);
+                border-radius: 10px;
+                display: block;
+                width: 100%;
+                text-align: center;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="heartsContainer"></div>
+    
+    <!-- Controles de Tema -->
+    <div class="theme-controls">
+        <button class="theme-btn" onclick="toggleDarkMode()" title="Cambiar tema">🌙</button>
+    </div>
+    
+    <!-- Login Section -->
+    <div class="login-container" id="loginSection">
+        <div class="login-box">
+            <h2>Acceso Especial 💖</h2>
+            <form id="loginForm" onsubmit="return false;">
+                <div class="form-group">
+                    <label for="username">Usuario:</label>
+                    <input type="text" id="username" value="TeAmoYPB" disabled>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="password" placeholder="Ingresa tu contraseña" required>
+                </div>
+                <button type="button" class="login-btn" onclick="login()">Iniciar Sesión</button>
+                <div class="error-message" id="errorMessage">Contraseña incorrecta</div>
+                <div class="success-message" id="successMessage">¡Contraseña cambiada con éxito!</div>
+            </form>
+            <div class="change-password" onclick="changePassword()">Cambiar contraseña</div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <div class="container">
+            <!-- Navegación -->
+            <div class="nav-container">
+                <button class="nav-btn active" onclick="showSection('inicio')">Inicio</button>
+                <button class="nav-btn" onclick="showSection('control')">Control </button>
+                <button class="nav-btn" onclick="showSection('juego')">Juego</button>
+                <button class="nav-btn" onclick="showSection('recuerdos')">Recuerdos</button>
+            </div>
+            
+            <!-- Sección Inicio -->
+            <div id="inicio" class="section active">
+                <div class="header">
+                    <div class="heart">❤️</div>
+                    <h1>Para mi amor Yariagni</h1>
+                </div>
+                
+                <div class="message">
+                    <p class="typewriter">Eres la luz que ilumina mis días ...</p>
+                </div>
+                
+                <div class="photo-gallery">
+                    <div class="photo">
+                        <img src="1.jpg" alt="Nuestro momento 1">
+                    </div>
+                    <div class="photo">
+                        <img src="2.jpg" alt="Nuestro momento 2">
+                    </div>
+                    <div class="photo">
+                        <img src="3.jpg" alt="Nuestro momento 3">
+                    </div>
+                </div>
+                
+                <button class="special-button" onclick="showSurprise()">Haz clic para una sorpresa 💝</button>
+                
+                <!-- Cargador de amor -->
+                <div class="love-loader" id="loveLoader">
+                    <div class="love-circle"></div>
+                    <div class="love-heart">❤️</div>
+                    <div class="loader-text">Cargando amor eres unica yariagni...</div>
+                </div>
+                
+                <div class="surprise" id="surprise">
+                    <h2>Para ti mi amor 💕</h2>
+                    <p id="surpriseText"></p>
+                </div>
+                
+                <div class="proposal-section">
+                    <h2 class="proposal-question">¿Quieres ser mi novia?</h2>
+                    <div class="proposal-buttons">
+                        <button class="proposal-btn yes-btn" onclick="sayYes()">Sí 💖</button>
+                        <button class="proposal-btn no-btn" id="noBtn" onclick="moveNoButton(event)">No</button>
+                    </div>
+                    <div class="proposal-result" id="proposalResult">
+                        <div class="rose">🌹</div>
+                        <div class="big-heart">❤️</div>
+                        <h3 style="margin-top: 20px; font-size: 2rem;">¡Sabía que dirías que sí! 💕</h3>
+                    </div>
+                </div>
+                
+                <div class="footer">
+                    <p>Hecho con todo mi amor para ti ❤️ | <span id="date"></span></p>
+                </div>
+            </div>
+            
+            <!-- Sección Control -->
+            <div id="control" class="section">
+                <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 30px;">Control de Amor porque me para el bicho digo digo el corazon💕</h2>
+                
+                <!-- Corazón Animado -->
+                <div class="heart-animation">
+                    <div class="animated-heart" id="animatedHeart">
+                        <div class="heart-text">Yariagni te amo</div>
+                    </div>
+                    <br>
+                    <button class="zoom-btn" onclick="zoomHeart()">Zoom al Corazón 💖</button>
+                </div>
+
+                <!-- Foto Principal -->
+                <div class="photo-display">
+                    <img id="mainPhoto" class="main-photo" src="unnamed.jpg" alt="Foto de Yariagni">
+                </div>
+
+                <!-- Subir Fotos -->
+                <div class="photo-upload">
+                    <label for="fileInput" class="upload-btn">
+                        📷 Agregar Fotos desde tu Teléfono
+                    </label>
+                    <input type="file" id="fileInput" accept="image/*" multiple onchange="handleFileUpload(event)">
+                    
+                    <div id="photoGalleryControl" class="photo-gallery-control"></div>
+                </div>
+
+                <!-- Nube de Privacidad Grande -->
+                <div class="privacy-cloud-container">
+                    <div class="big-cloud" onclick="togglePrivacyCloud()">
+                        <div class="cloud-text">Fotos Seguras</div>
+                    </div>
+                </div>
+
+                <!-- Nube de Privacidad -->
+                <div class="privacy-cloud" id="privacyCloud">
+                    <h3 class="privacy-title">☁️ Fotos Seguras Privacidad</h3>
+                    <p>Guarda aquí tus fotos más especiales y sensuales</p>
+                    
+                    <label for="privateFileInput" class="upload-btn" style="margin-top: 15px;">
+                        🔒 Subir Fotos Privadas
+                    </label>
+                    <input type="file" id="privateFileInput" accept="image/*" multiple onchange="handlePrivateFileUpload(event)">
+                    
+                    <div id="privatePhotos" class="privacy-photos"></div>
+                </div>
+
+                <!-- Poemas -->
+                <div class="poem-section">
+                    <button class="poem-btn" onclick="showPoem()">Mostrar Poema de "Yo Quisiera Ser" 📝</button>
+                    <div id="poemDisplay" class="poem-display"></div>
+                </div>
+            </div>
+            
+            <!-- Sección Juego -->
+            <div id="juego" class="section">
+                <h2 class="game-title">Juegos de Amor 💕</h2>
+                
+                <div class="games-menu">
+                    <div class="game-card" onclick="showGame('memory')">
+                        <div class="game-icon">🧠</div>
+                        <div class="game-name">Memoria de Amor</div>
+                    </div>
+                    <div class="game-card" onclick="showGame('quiz')">
+                        <div class="game-icon">❓</div>
+                        <div class="game-name">Quiz de Gustos</div>
+                    </div>
+                    <div class="game-card" onclick="showGame('phrase')">
+                        <div class="game-icon">✍️</div>
+                        <div class="game-name">Ruta del Amor</div>
+                    </div>
+                    <div class="game-card" onclick="showGame('catch')">
+                        <div class="game-icon">❤️</div>
+                        <div class="game-name">Agarra Corazones</div>
+                    </div>
+                    <div class="game-card" onclick="showGame('roulette')">
+                        <div class="game-icon">🎡</div>
+                        <div class="game-name">Ruleta del Amor</div>
+                    </div>
+                </div>
+                
+                <!-- Juego de Memoria -->
+                <div id="memoryGameArea" class="game-area">
+                    <h3>Juego de Memoria de Amor</h3>
+                    <p>Encuentra todos los pares de corazones para ganar</p>
+                    
+                    <div class="score">Parejas encontradas: <span id="memoryScore">0</span>/6</div>
+                    
+                    <div id="memoryGame" class="memory-game"></div>
+                    
+                    <!-- Poema Resultado -->
+                    <div id="memoryPoemResult" class="poem-result"></div>
+                    
+                    <div class="game-controls">
+                        <button class="game-btn" onclick="initMemoryGame()">Nuevo Juego</button>
+                        <button class="game-btn" onclick="showMemoryHint()">Pista 💡</button>
+                    </div>
+                </div>
+                
+                <!-- Juego de Preguntas -->
+                <div id="quizGameArea" class="game-area">
+                    <h3>Quiz de Gustos</h3>
+                    <p>Responde estas preguntas sobre los gustos de tu pareja</p>
+                    
+                    <div class="quiz-container">
+                        <div class="question" id="quizQuestion">¿Qué color le gusta a Yariagni?</div>
+                        <div class="answers" id="quizAnswers"></div>
+                        <div class="quiz-result" id="quizResult"></div>
+                    </div>
+                    
+                    <div class="game-controls">
+                        <button class="game-btn" onclick="initQuizGame()">Siguiente Pregunta</button>
+                    </div>
+                </div>
+                
+                <!-- Juego de Frases con Arco -->
+                <div id="phraseGameArea" class="game-area">
+                    <h3>La Ruta del Amor</h3>
+                    <p>Completa la frase de amor y llena el arco</p>
+                    
+                    <div class="phrase-game">
+                        <div class="arc-container">
+                            <div class="arc">
+                                <div class="arc-fill" id="arcFill"></div>
+                            </div>
+                            <div class="arc-text" id="arcText">0%</div>
+                        </div>
+                        
+                        <div class="phrase-display" id="phraseDisplay">J___n y yo</div>
+                        <div class="phrase-hint" id="phraseHint">Pista: Completa con el nombre de tu pareja</div>
+                        <div class="letter-inputs" id="letterInputs"></div>
+                        <div class="phrase-result" id="phraseResult"></div>
+                        <div class="game-controls">
+                            <button class="game-btn" onclick="checkPhrase()">Comprobar</button>
+                            <button class="game-btn" onclick="initPhraseGame()">Otra Frase</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Juego de Atrapar Corazones -->
+                <div id="catchGameArea" class="game-area">
+                    <h3>Agarra Corazones</h3>
+                    <p>Mueve el basket para atrapar los corazones que caen</p>
+                    
+                    <div class="catch-game" id="catchGame">
+                        <div class="catch-timer" id="catchTimer">30</div>
+                        <div class="catch-score" id="catchScore">0</div>
+                        <div class="catch-player" id="catchPlayer">🧺</div>
+                        <div class="catch-result" id="catchResult"></div>
+                    </div>
+                    
+                    <div class="game-controls">
+                        <button class="game-btn" onclick="initCatchGame()">Jugar de Nuevo</button>
+                    </div>
+                </div>
+                
+                <!-- Ruleta del Amor -->
+                <div id="rouletteGameArea" class="game-area">
+                    <h3>Ruleta del Amor</h3>
+                    <p>Gira la ruleta y cumple el reto que te toque</p>
+                    
+                    <div class="roulette-container">
+                        <div class="roulette-wheel" id="rouletteWheel">
+                            <div class="roulette-pointer"></div>
+                            <div class="roulette-center">❤️</div>
+                        </div>
+                        
+                        <div class="roulette-options" id="rouletteOptions">
+                            <div class="roulette-option">Sexo en el carro</div>
+                            <div class="roulette-option">lenguetada jajaj</div>
+                            <div class="roulette-option">Una mamada</div>
+                            <div class="roulette-option">Besito en cachete</div>
+                            <div class="roulette-option">Me debe un helado</div>
+                            <div class="roulette-option">Foto desnuda</div>
+                            <div class="roulette-option">Besito oscuro</div>
+                            <div class="roulette-option">Me compras algo</div>
+                            <div class="roulette-option">Tiene que hacer lo que te diga</div>
+                            <div class="roulette-option">Masaje especial</div>
+                            <div class="roulette-option">sexo romántico</div>
+                        </div>
+                        
+                        <button class="spin-btn" onclick="spinRoulette()">GIRAR RULETA</button>
+                        
+                        <div class="roulette-result" id="rouletteResult"></div>
+                        
+                        <button class="game-btn" onclick="showRouletteConfig()">Configurar Opciones</button>
+                    </div>
+                </div>
+                
+                <!-- Configuración de Ruleta -->
+                <div id="rouletteConfigArea" class="game-area">
+                    <h3>Configurar Ruleta del Amor</h3>
+                    
+                    <div class="config-section">
+                        <h4 class="config-title">Personaliza las opciones de la ruleta</h4>
+                        
+                        <div id="configInputs">
+                            <!-- Los inputs se generarán dinámicamente -->
+                        </div>
+                        
+                        <button class="config-btn" onclick="addConfigInput()">Agregar Opción</button>
+                        <button class="config-btn" onclick="saveRouletteConfig()">Guardar Cambios</button>
+                        <button class="game-btn" onclick="showGame('roulette')">Volver al Juego</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección Recuerdos -->
+            <div id="recuerdos" class="section">
+                <div class="memories-container">
+                    <div class="memories-header">
+                        <h2 class="memories-title">Cuaderno de Recuerdos 💕</h2>
+                        <button class="add-memory-btn" onclick="toggleMemoryForm()">+ Agregar Recuerdo</button>
+                    </div>
+                    
+                    <!-- Formulario para agregar recuerdos -->
+                    <div class="memory-form" id="memoryForm">
+                        <div class="form-row">
+                            <input type="text" id="memoryTitle" placeholder="Título del recuerdo" required>
+                            <input type="date" id="memoryDate" required>
+                        </div>
+                        <textarea id="memoryContent" placeholder="Describe este momento especial..." required></textarea>
+                        <input type="file" id="memoryPhotos" accept="image/*" multiple>
+                        <div style="margin-top: 15px;">
+                            <button class="config-btn" onclick="saveMemory()">Guardar Recuerdo</button>
+                            <button class="config-btn" onclick="toggleMemoryForm()">Cancelar</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Línea de tiempo de recuerdos -->
+                    <div class="memory-timeline" id="memoryTimeline">
+                        <!-- Los recuerdos se cargarán dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let rouletteOptions = [
+            "Sexo en el carro",
+            "lenguetada jajaj",
+            "Una mamada",
+            "Besito en cachete",
+            "Me debe un helado",
+            "Foto desnuda",
+            "Besito oscuro",
+            "Me compras algo",
+            "Tiene que hacer lo que te diga",
+            "Masaje especial",
+            "sexo romántico"
+        ];
+
+        // Frases aleatorias
+        const frases = [
+            "Desde que te conocí, mi mundo ha sido más colorido y lleno de alegría.",
+            "Cada momento contigo es un tesoro que guardo en mi corazón.",
+            "Eres mi persona favorita en este universo entero.",
+            "Tu sonrisa es la razón por la que me despierto feliz cada día.",
+            "Contigo, hasta los momentos simples se vuelven extraordinarios.",
+            "Eres la melodía que mi corazón siempre ha querido escuchar.",
+            "En tus ojos encuentro el hogar que siempre he buscado.",
+            "Tu amor es el regalo más precioso que he recibido en la vida.",
+            "Juntos, podemos conquistar cualquier sueño que imaginemos.",
+            "Eres la inspiración detrás de cada uno de mis logros.",
+            "Tu risa es la música que alegra mis días más grises.",
+            "Contigo, he aprendido el verdadero significado del amor.",
+            "Eres mi refugio, mi paz y mi mayor aventura.",
+            "Cada día a tu lado es una nueva página en nuestro cuento de hadas.",
+            "Te amo más de lo que las palabras pueden expresar, Yariagni."
+        ];
+
+        // Poemas de "Yo Quisiera Ser"
+        const poemas = [
+            "Yo quisiera ser el aire que respiras,\nPara estar siempre cerca de ti.\nSer la luz que ilumina tus días,\nY el refugio en tu dormir.",
+            
+            "Yo quisiera ser el sol que calienta,\nLa luna que te acompaña en la noche.\nSer la melodía que te alegra,\nY el poema que te conmociona.",
+            
+            "Yo quisiera ser el océano profundo,\nDonde navegas sin temor.\nSer la brisa que acaricia tu rostro,\nY el fuego que calienta tu amor.",
+            
+            "Yo quisiera ser el libro que lees,\nLa música que te hace soñar.\nSer el sueño que nunca termina,\nY la realidad que te hace vibrar.",
+            
+            "Yo quisiera ser el tiempo que detienes,\nCuando estamos juntos tú y yo.\nSer el espacio que nos une,\nY el amor que nunca se apagó.",
+            
+            "Yo quisiera ser la rosa más bella,\nQue adornas con tu sonreír.\nSer la fuente de tu alegría,\nY el motivo para existir.",
+            
+            "Yo quisiera ser el cielo estrellado,\nDonde pones tus deseos más grandes.\nSer la fuerza que te impulsa adelante,\nY el amor que nunca se cansa.",
+            
+            "Yo quisiera ser el verso perfecto,\nQue describes con tu mirada.\nSer la eternidad en un instante,\nY la paz que nunca se acaba."
+        ];
+
+        // Preguntas del Quiz
+        const preguntasGustos = [
+            {
+                pregunta: "¿Qué color le gusta a Yariagni?",
+                opciones: ["Azul", "Amarillo", "Blanco", "morado"],
+                respuesta: "morado"
+            },
+            {
+                pregunta: "¿Cuál es su comida favorita?",
+                opciones: ["Pizza", "Hamburguesa", "Sushi", "Pasta"],
+                respuesta: "Pizza"
+            },
+            {
+                pregunta: "¿Qué animal le gusta más?",
+                opciones: ["Perro", "Gato", "Conejo", "Hamster"],
+                respuesta: "Gato"
+            },
+            {
+                pregunta: "¿que deporte le gusta juan?",
+                opciones: ["futbol", "beisbol", "baloncesto", "atletismo"],
+                respuesta: "baloncesto"
+            },
+            {
+                pregunta: "¿Qué le gusta a Juan?",
+                opciones: ["yariagni", "carro", "Refresco", "Agua"],
+                respuesta: "yariagni"
+            },
+            {
+                pregunta: "¿Qué película le gusta más?",
+                opciones: ["Romántica", "Comedia", "Terror", "Acción"],
+                respuesta: "Romántica"
+            },
+            {
+                pregunta: "¿Qué lugar le gustaría visitar?",
+                opciones: ["París", "Roma", "Tokio", "Nueva York"],
+                respuesta: "París"
+            },
+            {
+                pregunta: "¿Qué flor le gusta más?",
+                opciones: ["Rosa", "Girasol", "Lirio", "Orquídea"],
+                respuesta: "Rosa"
+            },
+            {
+                pregunta: "¿Qué artista le gusta escuchar a yariagni?",
+                opciones: ["Rauw alejandro", "Bad Bunny", "Maluma", "Karol G"],
+                respuesta: "Rauw alejandro"
+            },
+            {
+                pregunta: "¿Qué música le gusta más yariagni?",
+                opciones: ["Pop", "Rock", "Reggaetón", "Balada"],
+                respuesta: "reggaeton"
+            }
+        ];
+
+        // Preguntas generales
+        const preguntasGenerales = [
+            {
+                pregunta: "¿Cuándo fue nuestra primera cita?",
+                opciones: ["octubre", "noviembre", "mayo", "junio"],
+                respuesta: "octubre"
+            },
+            {
+                pregunta: "¿Dónde nos conocimos?",
+                opciones: ["En la universidad", "En un bar", "por el hermano", "En una fiesta"],
+                respuesta: "por el hermano"
+            },
+            {
+                pregunta: "¿Cual fue el primer obsequio de Juan?",
+                opciones: ["dulce", "joyeria", "plata", "flores y qr"],
+                respuesta: "flores y qr"
+            },
+            {
+                pregunta: "¿Cuál fue nuestro primer regalo?",
+                opciones: ["Flores", "Chocolate", "Un peluche", "Un libro"],
+                respuesta: "Flores"
+            },
+            {
+                pregunta: "¿Cuando cumple años Juan?",
+                opciones: ["1", "14", "9", "11"],
+                respuesta: "1"
+            },
+            {
+                pregunta: "¿Cuál es mi canción favorita de Juan?",
+                opciones: ["slew d4dv", "Thinking Out Loud", "All of Me", "Shape of You"],
+                respuesta: "slew d4dv"
+            },
+            {
+                pregunta: "¿Qué hice para enamorarte ?",
+                opciones: ["te hice reir", "sexy", "fue poetico", "solo te demostre el amor"],
+                respuesta: "solo te demostre el amor"
+            },
+            {
+                pregunta: "¿Cuál es nuestra película favorita juntos?",
+                opciones: ["Titanic", "El diario de Noa", "La La Land", "Before Sunrise"],
+                respuesta: "El diario de Noa"
+            },
+            {
+                pregunta: "¿Qué lugar visitamos que más te gustó?",
+                opciones: ["La laguna ", "La montaña", "La ciudad", "El campo"],
+                respuesta: "La laguna"
+            },
+            {
+                pregunta: "¿Qué te dije la primera vez que te dije te amo?",
+                opciones: ["Te amo", "Estoy enamorado de ti", "Eres el amor de mi vida", "Eres todo para mí"],
+                respuesta: "Te amo"
+            },
+            {
+                pregunta: "¿Cuál es tu recuerdo favorito de mí?",
+                opciones: ["Cuando cociné para ti", "Cuando te cuidé enfermo", "Cuando te sorprendí", "Cuando te defendí"],
+                respuesta: "Cuando te cuidé enfermo"
+            },
+            {
+                pregunta: "¿Qué te gusta más de mí?",
+                opciones: ["Mi sonrisa", "Mi forma de ser", "Mi sentido del humor", "Mi forma de amarte"],
+                respuesta: "Mi forma de amarte"
+            },
+            {
+                pregunta: "¿Qué no le gusta a yariagni ?",
+                opciones: ["pollo", "carne", "Película en casa", "Fiesta con amigos"],
+                respuesta: "pollo"
+            },
+            {
+                pregunta: "¿Qué carro es el de juan?",
+                opciones: ["TOYOTA", "SPARK", "AVEO", "JEEP"],
+                respuesta: "SPARK"
+            },
+            {
+                pregunta: "¿Qué es lo que más valoras de nuestra relación?",
+                opciones: ["La confianza", "El respeto", "La comunicación", "El amor"],
+                respuesta: "El amor"
+            },
+            {
+                pregunta: "¿Cuál es tu sueño para nosotros?",
+                opciones: ["Casarnos", "Viajar por el mundo", "Tener hijos", "Comprar una casa"],
+                respuesta: "Casarnos"
+            },
+            {
+                pregunta: "¿Qué te hace sentir amada?",
+                opciones: ["Cuando te abrazo", "Cuando te digo te quiero", "When I do things for you", "When I listen to you"],
+                respuesta: "Cuando te abrazo"
+            },
+            {
+                pregunta: "¿Qué es lo primero que notas de mí?",
+                opciones: ["Mis ojos", "Mi sonrisa", "Mi forma de vestir", "Mi voz"],
+                respuesta: "Mis ojos"
+            },
+            {
+                pregunta: "¿Qué te hizo saber que eras el amor de mi vida?",
+                opciones: ["Cuando me hiciste reír", "Cuando me escuchaste", "Cuando me entendiste", "Cuando me aceptaste"],
+                respuesta: "Cuando me entendiste"
+            },
+            {
+                pregunta: "¿Qué es lo que más te gusta que haga por ti?",
+                opciones: ["Cocinarte", "Darte masajes", "Escucharte", "Sorprenderte"],
+                respuesta: "Sorprenderte"
+            }
+        ];
+
+        // Frases para el juego de completar
+        const frasesCompletar = [
+            {
+                frase: "J___n y yo",
+                respuesta: "uan",
+                pista: "Completa con el nombre de tu pareja"
+            },
+            {
+                frase: "Yariagni es el ___ de mi vida",
+                respuesta: "amor",
+                pista: "Sentimiento más profundo"
+            },
+            {
+                frase: "Te ___ más cada día",
+                respuesta: "amo",
+                pista: "Sentimiento que siento por ti"
+            },
+            {
+                frase: "Eres mi ___ y mi todo",
+                respuesta: "todo",
+                pista: "Palabra que significa la totalidad"
+            },
+            {
+                frase: "Nuestro ___ es eterno",
+                respuesta: "amor",
+                pista: "Lo que nos une para siempre"
+            }
+        ];
+
+        // Mensajes románticos para el juego de atrapar corazones
+        const mensajesRomanticos = [
+            "Atrapaste {count} corazones, que son solo una pequeña muestra del amor infinito que siento por ti. 💕",
+            "Cada uno de los {count} corazones que atrapaste representa un día más que quiero estar a tu lado. ❤️",
+            "Con {count} corazones en tu canasta, has demostrado que nuestro amor es tan grande como el universo. ✨",
+            "Los {count} corazones que atrapaste simbolizan las miles de razones por las que te amo cada día más. 💖",
+            "Has atrapado {count} corazones, pero el más importante sigue latiendo dentro de mi pecho solo para ti. 💓"
+        ];
+
+        // Variables del juego
+        let memoryCards = [];
+        let memoryFlippedCards = [];
+        let memoryMatchedPairs = 0;
+        let memoryCanFlip = true;
+        
+        let currentQuestionIndex = 0;
+        let quizQuestions = [];
+        let currentQuizType = 'gustos';
+        
+        let currentPhraseIndex = 0;
+        let phraseProgress = 0;
+        
+        let catchGameActive = false;
+        let catchScore = 0;
+        let catchTimeLeft = 30;
+        let catchTimer;
+        let heartFallInterval;
+        let catchSpeedMultiplier = 1;
+        
+        let rouletteSpinning = false;
+        let currentRotation = 0;
+        
+        // Obtener contraseña guardada o usar la por defecto
+        let currentPassword = localStorage.getItem('yariagniPassword') || 'yariagni';
+
+        // Mostrar fecha actual
+        document.getElementById('date').textContent = new Date().toLocaleDateString('es-ES', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+
+        // Función de login mejorada
+        function login() {
+            const password = document.getElementById('password').value;
+            
+            if (password === currentPassword) {
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                document.getElementById('errorMessage').style.display = 'none';
+                
+                // Crear corazones flotantes al iniciar
+                createFloatingHearts(30);
+            } else {
+                document.getElementById('errorMessage').style.display = 'block';
+                document.getElementById('successMessage').style.display = 'none';
+            }
+        }
+
+        // Agregar evento para manejar la tecla Enter en el campo de contraseña
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                login();
+            }
+        });
+
+        // Función para cambiar contraseña
+        function changePassword() {
+            const currentPasswordInput = prompt("Ingresa tu contraseña actual:");
+            
+            if (currentPasswordInput === currentPassword) {
+                const newPassword = prompt("Ingresa tu nueva contraseña:");
+                
+                if (newPassword && newPassword.trim() !== '') {
+                    // Guardar nueva contraseña
+                    localStorage.setItem('yariagniPassword', newPassword);
+                    currentPassword = newPassword;
+                    
+                    // Mostrar mensaje de éxito
+                    document.getElementById('successMessage').style.display = 'block';
+                    document.getElementById('errorMessage').style.display = 'none';
+                    
+                    // Limpiar campo de contraseña
+                    document.getElementById('password').value = '';
+                }
+            } else {
+                alert('Contraseña actual incorrecta');
+            }
+        }
+
+        // Mostrar sección
+        function showSection(sectionName) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Quitar clase active de todos los botones
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Mostrar sección seleccionada
+            document.getElementById(sectionName).classList.add('active');
+            
+            // Activar botón correspondiente
+            event.target.classList.add('active');
+        }
+
+        // Función para mostrar sorpresa con cargador (10 segundos)
+        function showSurprise() {
+            const loader = document.getElementById('loveLoader');
+            const surprise = document.getElementById('surprise');
+            const surpriseText = document.getElementById('surpriseText');
+            
+            // Mostrar cargador
+            loader.classList.add('active');
+            surprise.style.display = 'none';
+            
+            // Después de 10 segundos, mostrar la frase
+            setTimeout(() => {
+                loader.classList.remove('active');
+                
+                // Seleccionar frase aleatoria
+                const randomIndex = Math.floor(Math.random() * frases.length);
+                surpriseText.textContent = frases[randomIndex];
+                
+                surprise.style.display = 'block';
+                
+                // Crear corazones flotantes
+                createFloatingHearts(20);
+            }, 10000);
+        }
+
+        // Función para decir sí
+        function sayYes() {
+            const result = document.getElementById('proposalResult');
+            result.style.display = 'block';
+            
+            // Crear muchos corazones
+            createFloatingHearts(50);
+            
+            // Ocultar botones
+            document.querySelector('.proposal-buttons').style.display = 'none';
+        }
+
+        // Función para mover el botón "No"
+        function moveNoButton(event) {
+            const noBtn = document.getElementById('noBtn');
+            const container = document.querySelector('.proposal-section');
+            
+            // Calcular posición aleatoria dentro del contenedor
+            const containerRect = container.getBoundingClientRect();
+            const maxX = containerRect.width - noBtn.offsetWidth - 20;
+            const maxY = containerRect.height - noBtn.offsetHeight - 20;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            // Añadir efecto de temblor
+            noBtn.style.animation = 'shake 0.5s';
+            setTimeout(() => {
+                noBtn.style.animation = '';
+            }, 500);
+        }
+
+        // Zoom al corazón
+        function zoomHeart() {
+            const heart = document.getElementById('animatedHeart');
+            const photo = document.getElementById('mainPhoto');
+            
+            // Animación de zoom
+            heart.style.animation = 'none';
+            setTimeout(() => {
+                heart.style.animation = 'heartbeat 0.5s, zoomHeart 1s forwards';
+            }, 10);
+            
+            // Mostrar foto después de la animación
+            setTimeout(() => {
+                photo.style.display = 'block';
+                createFloatingHearts(20);
+            }, 1000);
+        }
+
+        // Función mejorada para manejar subida de fotos
+        function handleFileUpload(event) {
+            const files = event.target.files;
+            const gallery = document.getElementById('photoGalleryControl');
+            
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.className = 'gallery-photo';
+                    
+                    // Eventos para mostrar la foto en grande (compatible con PC y móvil)
+                    const showPhoto = function() {
+                        document.getElementById('mainPhoto').src = e.target.result;
+                        document.getElementById('mainPhoto').style.display = 'block';
+                        
+                        // Efecto de zoom suave
+                        const mainPhoto = document.getElementById('mainPhoto');
+                        mainPhoto.style.transform = 'scale(0.8)';
+                        mainPhoto.style.opacity = '0';
+                        
+                        setTimeout(() => {
+                            mainPhoto.style.transition = 'all 0.5s ease';
+                            mainPhoto.style.transform = 'scale(1)';
+                            mainPhoto.style.opacity = '1';
+                        }, 10);
+                    };
+                    
+                    // Eventos para mouse (PC)
+                    img.addEventListener('click', showPhoto);
+                    
+                    // Eventos para táctil (móvil)
+                    img.addEventListener('touchstart', function(e) {
+                        e.preventDefault();
+                        showPhoto();
+                    });
+                    
+                    gallery.appendChild(img);
+                    
+                    // Guardar en localStorage con metadatos adicionales
+                    savePhotoToLocalStorage(e.target.result, 'normal', file.name);
+                };
+                
+                reader.readAsDataURL(file);
+            });
+            
+            // Limpiar el input para permitir subir las mismas fotos nuevamente
+            event.target.value = '';
+        }
+
+        // Función mejorada para guardar fotos en localStorage
+        function savePhotoToLocalStorage(photoData, type, fileName = '') {
+            let photos = JSON.parse(localStorage.getItem('yariagniPhotos') || '[]');
+            photos.push({
+                data: photoData,
+                type: type,
+                name: fileName || `Foto_${Date.now()}`,
+                date: new Date().toISOString(),
+                id: Date.now() + Math.random()
+            });
+            localStorage.setItem('yariagniPhotos', JSON.stringify(photos));
+        }
+
+        // Función para cargar fotos guardadas al iniciar
+        function loadSavedPhotos() {
+            const savedPhotos = JSON.parse(localStorage.getItem('yariagniPhotos') || '[]');
+            const gallery = document.getElementById('photoGalleryControl');
+            
+            // Limpiar galería existente para evitar duplicados
+            gallery.innerHTML = '';
+            
+            savedPhotos.forEach(photo => {
+                if (photo.type === 'normal') { // Solo cargar fotos normales en esta galería
+                    const img = document.createElement('img');
+                    img.src = photo.data;
+                    img.className = 'gallery-photo';
+                    img.title = photo.name; // Mostrar nombre al pasar el cursor
+                    
+                    // Eventos para mostrar la foto en grande
+                    const showPhoto = function() {
+                        document.getElementById('mainPhoto').src = photo.data;
+                        document.getElementById('mainPhoto').style.display = 'block';
+                        
+                        // Efecto de zoom suave
+                        const mainPhoto = document.getElementById('mainPhoto');
+                        mainPhoto.style.transform = 'scale(0.8)';
+                        mainPhoto.style.opacity = '0';
+                        
+                        setTimeout(() => {
+                            mainPhoto.style.transition = 'all 0.5s ease';
+                            mainPhoto.style.transform = 'scale(1)';
+                            mainPhoto.style.opacity = '1';
+                        }, 10);
+                    };
+                    
+                    // Eventos para mouse (PC)
+                    img.addEventListener('click', showPhoto);
+                    
+                    // Eventos para táctil (móvil)
+                    img.addEventListener('touchstart', function(e) {
+                        e.preventDefault();
+                        showPhoto();
+                    });
+                    
+                    gallery.appendChild(img);
+                }
+            });
+        }
+
+        // Función para cargar fotos privadas guardadas
+        function loadSavedPrivatePhotos() {
+            const savedPhotos = JSON.parse(localStorage.getItem('yariagniPhotos') || '[]');
+            const gallery = document.getElementById('privatePhotos');
+            
+            // Limpiar galería existente para evitar duplicados
+            gallery.innerHTML = '';
+            
+            savedPhotos.forEach(photo => {
+                if (photo.type === 'private') { // Solo cargar fotos privadas en esta galería
+                    const img = document.createElement('img');
+                    img.src = photo.data;
+                    img.className = 'privacy-photo';
+                    img.title = photo.name; // Mostrar nombre al pasar el cursor
+                    
+                    // Eventos para mostrar la foto (con verificación de contraseña)
+                    const showPhoto = function() {
+                        const password = prompt("Ingresa tu contraseña para ver esta foto:");
+                        
+                        if (password === currentPassword) {
+                            document.getElementById('mainPhoto').src = photo.data;
+                            document.getElementById('mainPhoto').style.display = 'block';
+                            
+                            // Efecto de zoom suave
+                            const mainPhoto = document.getElementById('mainPhoto');
+                            mainPhoto.style.transform = 'scale(0.8)';
+                            mainPhoto.style.opacity = '0';
+                            
+                            setTimeout(() => {
+                                mainPhoto.style.transition = 'all 0.5s ease';
+                                mainPhoto.style.transform = 'scale(1)';
+                                mainPhoto.style.opacity = '1';
+                            }, 10);
+                        } else {
+                            // Mensaje de error más amigable
+                            const errorMsg = document.createElement('div');
+                            errorMsg.style.position = 'fixed';
+                            errorMsg.style.top = '20px';
+                            errorMsg.style.left = '50%';
+                            errorMsg.style.transform = 'translateX(-50%)';
+                            errorMsg.style.background = 'rgba(244, 67, 54, 0.9)';
+                            errorMsg.style.color = 'white';
+                            errorMsg.style.padding = '10px 20px';
+                            errorMsg.style.borderRadius = '5px';
+                            errorMsg.style.zIndex = '9999';
+                            errorMsg.textContent = 'Contraseña incorrecta';
+                            document.body.appendChild(errorMsg);
+                            
+                            setTimeout(() => {
+                                errorMsg.remove();
+                            }, 3000);
+                        }
+                    };
+                    
+                    // Eventos para mouse (PC)
+                    img.addEventListener('click', showPhoto);
+                    
+                    // Eventos para táctil (móvil)
+                    img.addEventListener('touchstart', function(e) {
+                        e.preventDefault();
+                        showPhoto();
+                    });
+                    
+                    gallery.appendChild(img);
+                }
+            });
+        }
+
+        // Modificar la función handlePrivateFileUpload existente
+        function handlePrivateFileUpload(event) {
+            const files = event.target.files;
+            const gallery = document.getElementById('privatePhotos');
+            
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.className = 'privacy-photo';
+                    img.title = file.name; // Mostrar nombre al pasar el cursor
+                    
+                    // Eventos para mostrar la foto (con verificación de contraseña)
+                    const showPhoto = function() {
+                        const password = prompt("Ingresa tu contraseña para ver esta foto:");
+                        
+                        if (password === currentPassword) {
+                            document.getElementById('mainPhoto').src = e.target.result;
+                            document.getElementById('mainPhoto').style.display = 'block';
+                            
+                            // Efecto de zoom suave
+                            const mainPhoto = document.getElementById('mainPhoto');
+                            mainPhoto.style.transform = 'scale(0.8)';
+                            mainPhoto.style.opacity = '0';
+                            
+                            setTimeout(() => {
+                                mainPhoto.style.transition = 'all 0.5s ease';
+                                mainPhoto.style.transform = 'scale(1)';
+                                mainPhoto.style.opacity = '1';
+                            }, 10);
+                        } else {
+                            // Mensaje de error más amigable
+                            const errorMsg = document.createElement('div');
+                            errorMsg.style.position = 'fixed';
+                            errorMsg.style.top = '20px';
+                            errorMsg.style.left = '50%';
+                            errorMsg.style.transform = 'translateX(-50%)';
+                            errorMsg.style.background = 'rgba(244, 67, 54, 0.9)';
+                            errorMsg.style.color = 'white';
+                            errorMsg.style.padding = '10px 20px';
+                            errorMsg.style.borderRadius = '5px';
+                            errorMsg.style.zIndex = '9999';
+                            errorMsg.textContent = 'Contraseña incorrecta';
+                            document.body.appendChild(errorMsg);
+                            
+                            setTimeout(() => {
+                                errorMsg.remove();
+                            }, 3000);
+                        }
+                    };
+                    
+                    // Eventos para mouse (PC)
+                    img.addEventListener('click', showPhoto);
+                    
+                    // Eventos para táctil (móvil)
+                    img.addEventListener('touchstart', function(e) {
+                        e.preventDefault();
+                        showPhoto();
+                    });
+                    
+                    gallery.appendChild(img);
+                    
+                    // Guardar en localStorage con metadatos adicionales
+                    savePhotoToLocalStorage(e.target.result, 'private', file.name);
+                };
+                
+                reader.readAsDataURL(file);
+            });
+            
+            // Limpiar el input para permitir subir las mismas fotos nuevamente
+            event.target.value = '';
+        }
+
+        // Modificar la función togglePrivacyCloud para cargar fotos privadas al abrir la nube
+        function togglePrivacyCloud() {
+            const privacyCloud = document.getElementById('privacyCloud');
+            privacyCloud.classList.toggle('active');
+            
+            // Cargar fotos privadas guardadas cuando se abre la nube
+            if (privacyCloud.classList.contains('active')) {
+                loadSavedPrivatePhotos();
+            }
+        }
+
+        // Mostrar poema aleatorio
+        function showPoem() {
+            const poemDisplay = document.getElementById('poemDisplay');
+            const randomIndex = Math.floor(Math.random() * poemas.length);
+            
+            poemDisplay.innerHTML = poemas[randomIndex].replace(/\n/g, '<br>');
+            poemDisplay.style.display = 'block';
+            
+            createFloatingHearts(15);
+        }
+
+        // Mostrar juego
+        function showGame(gameName) {
+            // Ocultar todos los juegos
+            document.querySelectorAll('.game-area').forEach(area => {
+                area.classList.remove('active');
+            });
+            
+            // Mostrar el juego seleccionado
+            document.getElementById(gameName + 'GameArea').classList.add('active');
+            
+            // Inicializar el juego según el tipo
+            switch(gameName) {
+                case 'memory':
+                    initMemoryGame();
+                    break;
+                case 'quiz':
+                    initQuizGame();
+                    break;
+                case 'phrase':
+                    initPhraseGame();
+                    break;
+                case 'catch':
+                    initCatchGame();
+                    break;
+                case 'roulette':
+                    initRouletteGame();
+                    break;
+            }
+        }
+
+        // Inicializar juego de memoria
+        function initMemoryGame() {
+            const gameContainer = document.getElementById('memoryGame');
+            gameContainer.innerHTML = '';
+            
+            // Reiniciar variables
+            memoryCards = [];
+            memoryFlippedCards = [];
+            memoryMatchedPairs = 0;
+            memoryCanFlip = true;
+            document.getElementById('memoryScore').textContent = '0';
+            
+            // Ocultar poema anterior
+            document.getElementById('memoryPoemResult').style.display = 'none';
+            
+            // Crear pares de corazones
+            const heartEmojis = ['❤️', '💖', '💕', '💗', '💓', '💝'];
+            const gameCards = [...heartEmojis, ...heartEmojis];
+            
+            // Mezclar cartas
+            gameCards.sort(() => Math.random() - 0.5);
+            
+            // Crear elementos del juego
+            gameCards.forEach((emoji, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.emoji = emoji;
+                card.dataset.index = index;
+                card.innerHTML = '?';
+                card.onclick = () => flipMemoryCard(card);
+                gameContainer.appendChild(card);
+                memoryCards.push(card);
+            });
+        }
+
+        // Voltear carta de memoria
+        function flipMemoryCard(card) {
+            if (!memoryCanFlip || card.classList.contains('flipped') || card.classList.contains('matched')) {
+                return;
+            }
+            
+            card.classList.add('flipped');
+            card.innerHTML = card.dataset.emoji;
+            memoryFlippedCards.push(card);
+            
+            if (memoryFlippedCards.length === 2) {
+                memoryCanFlip = false;
+                checkMemoryMatch();
+            }
+        }
+
+        // Verificar coincidencia en memoria
+        function checkMemoryMatch() {
+            const [card1, card2] = memoryFlippedCards;
+            
+            if (card1.dataset.emoji === card2.dataset.emoji) {
+                // Coincidencia
+                setTimeout(() => {
+                    card1.classList.add('matched');
+                    card2.classList.add('matched');
+                    memoryMatchedPairs++;
+                    document.getElementById('memoryScore').textContent = memoryMatchedPairs;
+                    
+                    if (memoryMatchedPairs === 6) {
+                        // Mostrar poema en lugar de alerta
+                        showMemoryPoem();
+                    }
+                    
+                    memoryFlippedCards = [];
+                    memoryCanFlip = true;
+                }, 500);
+            } else {
+                // No coincide
+                setTimeout(() => {
+                    card1.classList.remove('flipped');
+                    card2.classList.remove('flipped');
+                    card1.innerHTML = '?';
+                    card2.innerHTML = '?';
+                    memoryFlippedCards = [];
+                    memoryCanFlip = true;
+                }, 1000);
+            }
+        }
+
+        // Mostrar poema al finalizar el juego de memoria
+        function showMemoryPoem() {
+            const poemResult = document.getElementById('memoryPoemResult');
+            const randomIndex = Math.floor(Math.random() * poemas.length);
+            
+            poemResult.innerHTML = `
+                <h3>¡Felicidades! Has completado el juego de memoria 💕</h3>
+                <p style="margin-top: 20px; font-size: 1.2rem;">Como premio, un poema para ti:</p>
+                <p style="margin-top: 15px; white-space: pre-line;">${poemas[randomIndex]}</p>
+            `;
+            poemResult.style.display = 'block';
+            
+            createFloatingHearts(30);
+        }
+
+        // Mostrar pista en memoria
+        function showMemoryHint() {
+            if (!memoryCanFlip) return;
+            
+            const unmatched = memoryCards.filter(card => !card.classList.contains('matched'));
+            if (unmatched.length > 0) {
+                const randomCard = unmatched[Math.floor(Math.random() * unmatched.length)];
+                randomCard.style.background = 'rgba(255, 235, 59, 0.5)';
+                setTimeout(() => {
+                    randomCard.style.background = '';
+                }, 1000);
+            }
+        }
+
+        // Inicializar juego de preguntas
+        function initQuizGame() {
+            // Alternar entre preguntas de gustos y preguntas generales
+            currentQuizType = currentQuizType === 'gustos' ? 'generales' : 'gustos';
+            quizQuestions = currentQuizType === 'gustos' ? [...preguntasGustos] : [...preguntasGenerales];
+            
+            // Mezclar preguntas
+            quizQuestions.sort(() => Math.random() - 0.5);
+            
+            // Mostrar primera pregunta
+            currentQuestionIndex = 0;
+            showQuizQuestion();
+        }
+
+        // Mostrar pregunta del quiz
+        function showQuizQuestion() {
+            if (currentQuestionIndex >= quizQuestions.length) {
+                // Si no hay más preguntas, reiniciar con el otro tipo
+                initQuizGame();
+                return;
+            }
+            
+            const question = quizQuestions[currentQuestionIndex];
+            document.getElementById('quizQuestion').textContent = question.pregunta;
+            
+            const answersContainer = document.getElementById('quizAnswers');
+            answersContainer.innerHTML = '';
+            
+            // Mezclar opciones
+            const opciones = [...question.opciones];
+            opciones.sort(() => Math.random() - 0.5);
+            
+            // Crear botones de respuesta
+            opciones.forEach(opcion => {
+                const button = document.createElement('button');
+                button.className = 'answer-btn';
+                button.textContent = opcion;
+                button.onclick = () => checkQuizAnswer(opcion, question.respuesta);
+                answersContainer.appendChild(button);
+            });
+            
+            // Ocultar resultado anterior
+            document.getElementById('quizResult').style.display = 'none';
+        }
+
+        // Verificar respuesta del quiz
+        function checkQuizAnswer(selected, correct) {
+            const buttons = document.querySelectorAll('.answer-btn');
+            const result = document.getElementById('quizResult');
+            
+            // Deshabilitar botones
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                if (btn.textContent === correct) {
+                    btn.classList.add('correct');
+                } else if (btn.textContent === selected && selected !== correct) {
+                    btn.classList.add('incorrect');
+                }
+            });
+            
+            // Mostrar resultado
+            if (selected === correct) {
+                result.textContent = '¡Correcto! 💕';
+                result.style.color = '#4CAF50';
+            } else {
+                result.textContent = `Incorrecto. La respuesta correcta es: ${correct}`;
+                result.style.color = '#f44336';
+            }
+            
+            result.style.display = 'block';
+            
+            // Avanzar a la siguiente pregunta después de un tiempo
+            setTimeout(() => {
+                currentQuestionIndex++;
+                showQuizQuestion();
+            }, 2000);
+        }
+
+        // Inicializar juego de frases con arco
+        function initPhraseGame() {
+            currentPhraseIndex = Math.floor(Math.random() * frasesCompletar.length);
+            const phrase = frasesCompletar[currentPhraseIndex];
+            
+            document.getElementById('phraseDisplay').textContent = phrase.frase;
+            document.getElementById('phraseHint').textContent = "Pista: " + phrase.pista;
+            
+            // Reiniciar arco
+            phraseProgress = 0;
+            updateArc();
+            
+            // Crear inputs para cada letra
+            const inputsContainer = document.getElementById('letterInputs');
+            inputsContainer.innerHTML = '';
+            
+            for (let i = 0; i < phrase.respuesta.length; i++) {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'letter-input';
+                input.maxLength = 1;
+                input.dataset.index = i;
+                input.addEventListener('input', function() {
+                    // Mover al siguiente input automáticamente
+                    if (this.value && i < phrase.respuesta.length - 1) {
+                        inputsContainer.children[i + 1].focus();
+                    }
+                    // Actualizar progreso del arco
+                    updatePhraseProgress();
+                });
+                inputsContainer.appendChild(input);
+            }
+            
+            // Enfocar el primer input
+            if (inputsContainer.firstChild) {
+                inputsContainer.firstChild.focus();
+            }
+            
+            // Ocultar resultado anterior
+            document.getElementById('phraseResult').style.display = 'none';
+        }
+
+        // Actualizar progreso del arco
+        function updatePhraseProgress() {
+            const inputs = document.querySelectorAll('.letter-input');
+            let filledLetters = 0;
+            
+            inputs.forEach(input => {
+                if (input.value) {
+                    filledLetters++;
+                }
+            });
+            
+            phraseProgress = (filledLetters / inputs.length) * 100;
+            updateArc();
+        }
+
+        // Actualizar arco
+        function updateArc() {
+            const arcFill = document.getElementById('arcFill');
+            const arcText = document.getElementById('arcText');
+            
+            arcFill.style.width = phraseProgress + '%';
+            arcText.textContent = Math.round(phraseProgress) + '%';
+        }
+
+        // Verificar frase completada
+        function checkPhrase() {
+            const phrase = frasesCompletar[currentPhraseIndex];
+            const inputs = document.querySelectorAll('.letter-input');
+            let userAnswer = '';
+            
+            inputs.forEach(input => {
+                userAnswer += input.value.toLowerCase();
+            });
+            
+            const result = document.getElementById('phraseResult');
+            
+            if (userAnswer === phrase.respuesta.toLowerCase()) {
+                // Llenar el arco completamente
+                phraseProgress = 100;
+                updateArc();
+                
+                result.innerHTML = '¡Correcto! Has llenado el arco del amor 💕';
+                result.style.color = '#4CAF50';
+                result.style.display = 'block';
+                
+                createFloatingHearts(20);
+                
+                setTimeout(() => {
+                    initPhraseGame();
+                }, 3000);
+            } else {
+                result.innerHTML = `Incorrecto. La respuesta correcta es: <strong>${phrase.respuesta.toUpperCase()}</strong>`;
+                result.style.color = '#f44336';
+                result.style.display = 'block';
+            }
+        }
+
+        // Inicializar juego de atrapar corazones (30 segundos)
+        function initCatchGame() {
+            const game = document.getElementById('catchGame');
+            const player = document.getElementById('catchPlayer');
+            const result = document.getElementById('catchResult');
+            
+            // Reiniciar variables
+            catchScore = 0;
+            catchTimeLeft = 30;
+            catchGameActive = true;
+            catchSpeedMultiplier = 1;
+            
+            // Actualizar puntuación y tiempo
+            document.getElementById('catchScore').textContent = catchScore;
+            document.getElementById('catchTimer').textContent = catchTimeLeft;
+            document.getElementById('catchTimer').classList.remove('warning');
+            
+            // Ocultar resultado anterior
+            result.style.display = 'none';
+            
+            // Eliminar corazones anteriores
+            document.querySelectorAll('.falling-heart').forEach(heart => {
+                heart.remove();
+            });
+            
+            // Posicionar jugador en el centro
+            player.style.left = '50%';
+            
+            // Iniciar temporizador
+            catchTimer = setInterval(() => {
+                catchTimeLeft--;
+                document.getElementById('catchTimer').textContent = catchTimeLeft;
+                
+                // Cuando queden 15 segundos, aumentar la velocidad
+                if (catchTimeLeft === 15) {
+                    catchSpeedMultiplier = 1.5;
+                    document.getElementById('catchTimer').classList.add('warning');
+                }
+                
+                if (catchTimeLeft <= 0) {
+                    endCatchGame();
+                }
+            }, 1000);
+            
+            // Iniciar caída de corazones
+            heartFallInterval = setInterval(() => {
+                if (catchGameActive) {
+                    createFallingHeart();
+                }
+            }, 500 / catchSpeedMultiplier);
+            
+            // Habilitar movimiento del jugador
+            enablePlayerMovement();
+        }
+
+        // Crear corazón que cae
+        function createFallingHeart() {
+            const game = document.getElementById('catchGame');
+            const heart = document.createElement('div');
+            heart.className = 'falling-heart';
+            heart.innerHTML = '❤️';
+            
+            // Posición horizontal aleatoria
+            const randomLeft = Math.random() * (game.offsetWidth - 40);
+            heart.style.left = randomLeft + 'px';
+            
+            // Velocidad de caída más rápida (entre 1.5 y 3 segundos)
+            const duration = (1.5 + Math.random() * 1.5) / catchSpeedMultiplier;
+            heart.style.animationDuration = duration + 's';
+            
+            game.appendChild(heart);
+            
+            // Verificar colisión
+            const checkCollision = setInterval(() => {
+                if (!catchGameActive) {
+                    clearInterval(checkCollision);
+                    return;
+                }
+                
+                const player = document.getElementById('catchPlayer');
+                const heartRect = heart.getBoundingClientRect();
+                const playerRect = player.getBoundingClientRect();
+                
+                if (
+                    heartRect.bottom >= playerRect.top &&
+                    heartRect.top <= playerRect.bottom &&
+                    heartRect.right >= playerRect.left &&
+                    heartRect.left <= playerRect.right
+                ) {
+                    // Colisión detectada
+                    heart.remove();
+                    catchScore++;
+                    document.getElementById('catchScore').textContent = catchScore;
+                    clearInterval(checkCollision);
+                }
+                
+                // Si el corazón llegó al fondo sin ser atrapado
+                if (heartRect.top >= game.getBoundingClientRect().bottom) {
+                    heart.remove();
+                    clearInterval(checkCollision);
+                }
+            }, 50);
+        }
+
+        // Habilitar movimiento del jugador
+        function enablePlayerMovement() {
+            const game = document.getElementById('catchGame');
+            const player = document.getElementById('catchPlayer');
+            
+            game.addEventListener('mousemove', function(e) {
+                if (!catchGameActive) return;
+                
+                const gameRect = game.getBoundingClientRect();
+                const playerWidth = player.offsetWidth;
+                
+                // Calcular posición del jugador (centrado en el mouse)
+                let playerLeft = e.clientX - gameRect.left - playerWidth / 2;
+                
+                // Limitar dentro del juego
+                playerLeft = Math.max(0, Math.min(gameRect.width - playerWidth, playerLeft));
+                
+                player.style.left = playerLeft + 'px';
+            });
+        }
+
+        // Finalizar juego de atrapar corazones
+        function endCatchGame() {
+            catchGameActive = false;
+            clearInterval(catchTimer);
+            clearInterval(heartFallInterval);
+            
+            // Mostrar resultado
+            const result = document.getElementById('catchResult');
+            
+            // Seleccionar un mensaje romántico aleatorio
+            const randomIndex = Math.floor(Math.random() * mensajesRomanticos.length);
+            const mensaje = mensajesRomanticos[randomIndex].replace('{count}', catchScore);
+            
+            result.innerHTML = `
+                <h3>¡Juego Terminado! 💕</h3>
+                <p style="margin-top: 15px; font-size: 1.3rem;">${mensaje}</p>
+            `;
+            result.style.display = 'block';
+        }
+
+        // Ruleta del Amor
+        function initRouletteGame() {
+            // Actualizar opciones de la ruleta
+            updateRouletteOptions();
+            
+            // Resetear rotación
+            currentRotation = 0;
+            const wheel = document.getElementById('rouletteWheel');
+            wheel.style.transform = 'rotate(0deg)';
+            
+            // Ocultar resultado anterior
+            document.getElementById('rouletteResult').style.display = 'none';
+        }
+
+        // Actualizar opciones de la ruleta
+        function updateRouletteOptions() {
+            const optionsContainer = document.getElementById('rouletteOptions');
+            optionsContainer.innerHTML = '';
+            
+            rouletteOptions.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'roulette-option';
+                optionDiv.textContent = option;
+                optionsContainer.appendChild(optionDiv);
+            });
+        }
+
+        // Girar ruleta
+        function spinRoulette() {
+            if (rouletteSpinning) return;
+            
+            rouletteSpinning = true;
+            const wheel = document.getElementById('rouletteWheel');
+            
+            // Calcular rotación aleatoria (múltiples vueltas + ángulo final)
+            const spins = 5 + Math.floor(Math.random() * 5); // 5-10 vueltas
+            const finalAngle = Math.floor(Math.random() * 360);
+            const totalRotation = spins * 360 + finalAngle;
+            
+            // Aplicar rotación
+            wheel.style.transform = `rotate(${totalRotation}deg)`;
+            
+            // Calcular qué opción tocó
+            setTimeout(() => {
+                const normalizedAngle = finalAngle % 360;
+                const optionIndex = Math.floor(normalizedAngle / (360 / rouletteOptions.length));
+                const selectedOption = rouletteOptions[optionIndex];
+                
+                // Mostrar resultado
+                const result = document.getElementById('rouletteResult');
+                result.innerHTML = `
+                    <h4>🎉 Te tocó: <strong>${selectedOption}</strong></h4>
+                    <p style="margin-top: 15px;">¡A cumplir el reto! 💕</p>
+                `;
+                result.style.display = 'block';
+                
+                rouletteSpinning = false;
+                
+                createFloatingHearts(20);
+            }, 3000);
+        }
+
+        // Mostrar configuración de ruleta
+        function showRouletteConfig() {
+            document.getElementById('rouletteGameArea').classList.remove('active');
+            document.getElementById('rouletteConfigArea').classList.add('active');
+            
+            // Generar inputs de configuración
+            const configInputs = document.getElementById('configInputs');
+            configInputs.innerHTML = '';
+            
+            rouletteOptions.forEach((option, index) => {
+                const formRow = document.createElement('div');
+                formRow.className = 'form-row';
+                formRow.innerHTML = `
+                    <input type="text" class="config-input" value="${option}" data-index="${index}">
+                    <button class="config-btn" onclick="removeConfigInput(${index})">Eliminar</button>
+                `;
+                configInputs.appendChild(formRow);
+            });
+        }
+
+        // Agregar input de configuración
+        function addConfigInput() {
+            const configInputs = document.getElementById('configInputs');
+            const newIndex = rouletteOptions.length;
+            
+            const formRow = document.createElement('div');
+            formRow.className = 'form-row';
+            formRow.innerHTML = `
+                <input type="text" class="config-input" placeholder="Nueva opción" data-index="${newIndex}">
+                <button class="config-btn" onclick="removeConfigInput(${newIndex})">Eliminar</button>
+            `;
+            configInputs.appendChild(formRow);
+            
+            // Agregar opción temporal
+            rouletteOptions.push("Nueva opción");
+        }
+
+        // Remover input de configuración
+        function removeConfigInput(index) {
+            if (rouletteOptions.length <= 1) {
+                alert('Debe haber al menos una opción');
+                return;
+            }
+            
+            rouletteOptions.splice(index, 1);
+            showRouletteConfig();
+        }
+
+        // Guardar configuración de ruleta
+        function saveRouletteConfig() {
+            const inputs = document.querySelectorAll('.config-input');
+            const newOptions = [];
+            
+            inputs.forEach(input => {
+                if (input.value.trim()) {
+                    newOptions.push(input.value.trim());
+                }
+            });
+            
+            if (newOptions.length > 0) {
+                rouletteOptions = newOptions;
+                localStorage.setItem('rouletteOptions', JSON.stringify(rouletteOptions));
+                alert('¡Configuración guardada!');
+                showGame('roulette');
+            } else {
+                alert('Debe haber al menos una opción');
+            }
+        }
+
+        // Toggle formulario de recuerdos
+        function toggleMemoryForm() {
+            const form = document.getElementById('memoryForm');
+            form.classList.toggle('active');
+            
+            // Limpiar formulario
+            if (!form.classList.contains('active')) {
+                document.getElementById('memoryTitle').value = '';
+                document.getElementById('memoryDate').value = '';
+                document.getElementById('memoryContent').value = '';
+                document.getElementById('memoryPhotos').value = '';
+            }
+        }
+
+        // Guardar recuerdo
+        function saveMemory() {
+            const title = document.getElementById('memoryTitle').value;
+            const date = document.getElementById('memoryDate').value;
+            const content = document.getElementById('memoryContent').value;
+            const photosInput = document.getElementById('memoryPhotos');
+            
+            if (!title || !date || !content) {
+                alert('Por favor completa todos los campos');
+                return;
+            }
+            
+            const memory = {
+                id: Date.now(),
+                title,
+                date,
+                content,
+                photos: []
+            };
+            
+            // Manejar fotos
+            if (photosInput.files.length > 0) {
+                Array.from(photosInput.files).forEach((file, index) => {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        memory.photos.push({
+                            name: file.name,
+                            data: e.target.result
+                        });
+                        
+                        // Si es la última foto, guardar el recuerdo
+                        if (index === photosInput.files.length - 1) {
+                            saveMemoryToStorage(memory);
+                            loadMemories();
+                            toggleMemoryForm();
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                });
+            } else {
+                saveMemoryToStorage(memory);
+                loadMemories();
+                toggleMemoryForm();
+            }
+        }
+
+        // Guardar recuerdo en localStorage
+        function saveMemoryToStorage(memory) {
+            let memories = JSON.parse(localStorage.getItem('yariagniMemories') || '[]');
+            memories.push(memory);
+            memories.sort((a, b) => new Date(b.date) - new Date(a.date)); // Ordenar por fecha
+            localStorage.setItem('yariagniMemories', JSON.stringify(memories));
+        }
+
+        // Cargar recuerdos
+        function loadMemories() {
+            const memories = JSON.parse(localStorage.getItem('yariagniMemories') || '[]');
+            const timeline = document.getElementById('memoryTimeline');
+            
+            timeline.innerHTML = '';
+            
+            memories.forEach(memory => {
+                const memoryItem = document.createElement('div');
+                memoryItem.className = 'memory-item';
+                
+                const date = new Date(memory.date);
+                const formattedDate = date.toLocaleDateString('es-ES', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                
+                let photosHtml = '';
+                if (memory.photos && memory.photos.length > 0) {
+                    photosHtml = '<div class="memory-photos">';
+                    memory.photos.forEach(photo => {
+                        photosHtml += `
+                            <img src="${photo.data}" 
+                                 class="memory-photo" 
+                                 onclick="viewMemoryPhoto('${photo.data}')"
+                                 title="${photo.name}">
+                        `;
+                    });
+                    photosHtml += '</div>';
+                }
+                
+                memoryItem.innerHTML = `
+                    <div class="memory-date">${formattedDate}</div>
+                    <div class="memory-title">${memory.title}</div>
+                    <div class="memory-content">${memory.content}</div>
+                    ${photosHtml}
+                    <div class="memory-actions">
+                        <button class="memory-action-btn" onclick="editMemory(${memory.id})">Editar</button>
+                        <button class="memory-action-btn" onclick="deleteMemory(${memory.id})">Eliminar</button>
+                    </div>
+                `;
+                
+                timeline.appendChild(memoryItem);
+            });
+        }
+
+        // Ver foto de recuerdo
+        function viewMemoryPhoto(src) {
+            document.getElementById('mainPhoto').src = src;
+            document.getElementById('mainPhoto').style.display = 'block';
+        }
+
+        // Editar recuerdo
+        function editMemory(id) {
+            const memories = JSON.parse(localStorage.getItem('yariagniMemories') || '[]');
+            const memory = memories.find(m => m.id === id);
+            
+            if (memory) {
+                document.getElementById('memoryTitle').value = memory.title;
+                document.getElementById('memoryDate').value = memory.date;
+                document.getElementById('memoryContent').value = memory.content;
+                
+                // Eliminar el recuerdo original
+                deleteMemory(id, false);
+                
+                // Mostrar formulario
+                toggleMemoryForm();
+            }
+        }
+
+        // Eliminar recuerdo
+        function deleteMemory(id, confirm = true) {
+            if (confirm && !confirm('¿Estás seguro de que quieres eliminar este recuerdo?')) {
+                return;
+            }
+            
+            let memories = JSON.parse(localStorage.getItem('yariagniMemories') || '[]');
+            memories = memories.filter(m => m.id !== id);
+            localStorage.setItem('yariagniMemories', JSON.stringify(memories));
+            
+            if (confirm) {
+                loadMemories();
+            }
+        }
+
+        // Toggle modo oscuro
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDark);
+        }
+
+        // Crear corazones flotantes
+        function createFloatingHearts(count) {
+            const container = document.getElementById('heartsContainer');
+            
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                    container.appendChild(heart);
+                    
+                    // Eliminar después de la animación
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 5000);
+                }, i * 100);
+            }
+        }
+
+        // Crear corazones flotantes periódicamente
+        setInterval(() => {
+            createFloatingHearts(3);
+        }, 5000);
+
+        // Efecto de partículas en el mouse
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.95) {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.left = e.clientX + 'px';
+                particle.style.top = e.clientY + 'px';
+                particle.style.width = '10px';
+                particle.style.height = '10px';
+                particle.style.background = getComputedStyle(document.documentElement).getPropertyValue('--primary-color');
+                particle.style.borderRadius = '50%';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '9999';
+                particle.style.animation = 'float 2s linear forwards';
+                document.body.appendChild(particle);
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, 2000);
+            }
+        });
+
+        // Animación de zoom del corazón
+        const zoomStyle = document.createElement('style');
+        zoomStyle.textContent = `
+            @keyframes zoomHeart {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.5); opacity: 0.8; }
+                100% { transform: scale(0); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(zoomStyle);
+
+        // Inicializar aplicación
+        window.onload = function() {
+            // Cargar modo oscuro guardado
+            if (localStorage.getItem('darkMode') === 'true') {
+                document.body.classList.add('dark-mode');
+            }
+            
+            // Cargar opciones de ruleta guardadas
+            const savedOptions = localStorage.getItem('rouletteOptions');
+            if (savedOptions) {
+                rouletteOptions = JSON.parse(savedOptions);
+            }
+            
+            // Cargar recuerdos
+            loadMemories();
+            
+            // Cargar fotos guardadas (nueva funcionalidad)
+            loadSavedPhotos();
+            
+            // Inicializar juego de memoria
+            initMemoryGame();
+        };
+    </script>
+</body>
+</html>
